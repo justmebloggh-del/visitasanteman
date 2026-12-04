@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CmsPage, cmsMetadata } from "@/components/layout/CmsPage";
 import { WelcomeSlideshow } from "@/components/home/WelcomeSlideshow";
+import { AkwasidaeCalendar } from "@/components/culture/AkwasidaeCalendar";
 import { manhyiaSlides } from "@/config/manhyia";
 import { getAttraction } from "@/lib/content/public";
 
@@ -47,6 +48,7 @@ export default async function ManhyiaPage() {
             <h2 id="sixth-sunday" className="font-serif text-2xl font-semibold text-forest">The king in session</h2>
             <p className="mt-3 text-muted">The Ghana Tourism Authority notes that at Manhyia Palace the Asante king sits in session every sixth Sunday, with processions, drumming and music. That source gives no dates, so confirm them locally before you plan a trip around one.</p>
           </section>
+          <AkwasidaeCalendar />
           <section aria-labelledby="mausoleums">
             <h2 id="mausoleums" className="font-serif text-2xl font-semibold text-forest">Royal mausoleums</h2>
             <p className="mt-3 text-muted">The Asante royal mausoleums are at Bantama and Breman. Visits need the consent of Manhyia Palace.</p>

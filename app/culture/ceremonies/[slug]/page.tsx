@@ -1,3 +1,4 @@
+import { AkwasidaeCalendar } from "@/components/culture/AkwasidaeCalendar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -53,6 +54,7 @@ export default async function CeremonyPage({ params }: { params: Promise<{ slug:
             )}
             {when && c.starts_at && <ButtonLink href={`/culture/ceremonies/${c.slug}/calendar.ics`} variant="outline" className="mt-3">Add to my calendar (.ics)</ButtonLink>}
           </section>
+          {c.slug === "akwasidae" && <AkwasidaeCalendar />}
           <TextBlock title="Significance" text={c.significance} />
           <TextBlock title="Visitor etiquette" text={c.etiquette} />
           <TextBlock title="Dress guidance" text={c.dress_guidance} />
