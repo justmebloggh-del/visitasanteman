@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VisitorReport } from "@/components/admin/VisitorStats";
 import { AdminHeader } from "@/components/admin/ui";
 import { Notice } from "@/components/ui";
 import { requireStaff } from "@/lib/auth/session";
@@ -22,6 +23,7 @@ export default async function Analytics() {
   return (
     <>
       <AdminHeader title="Analytics" intro="Activity recorded by the platform over the last 30 days." />
+      <div className="mb-6"><VisitorReport days={30} /></div>
       <ul className="grid gap-3 sm:grid-cols-3">
         {[["Enquiries", enq.count], ["Newsletter sign-ups", subs.count], ["New accounts", users.count]].map(([l, v]) => (
           <li key={String(l)} className="rounded-2xl border border-line bg-white p-5"><p className="text-3xl font-semibold text-forest">{v ?? 0}</p><p className="text-sm text-muted">{l}</p></li>
@@ -34,7 +36,7 @@ export default async function Analytics() {
         )}
       </section>
       <div className="mt-6">
-        <Notice tone={ga ? "success" : "info"}>{ga ? "Google Analytics is collecting website traffic. View visits, sources and pages in your Google Analytics account." : "Website traffic is not being collected yet. Set NEXT_PUBLIC_GA_ID (a G-XXXXXXXX measurement ID) in the environment variables to enable Google Analytics."}</Notice>
+        <Notice tone={ga ? "success" : "info"}>{ga ? "Google Analytics is collecting website traffic. View visits, sources and pages in your Google Analytics account." : "Google Analytics is optional and not switched on. The visitor counter above works without it."}</Notice>
       </div>
     </>
   );

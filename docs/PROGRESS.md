@@ -80,3 +80,9 @@ Part B only on confirmation; otherwise deployment preparation once accounts exis
 - "View on the full map" links on attraction, community, destination, listing, experience, event and institution/sports/transport pages.
 - Left out on purpose: "Open now" (hours are free text, not structured) and "Top rated" (no stored ratings).
 - Before it shows places, the migration must be applied to the live database and the places need coordinates.
+
+## Visitor counter (admin)
+- Cookieless, first-party counter: `components/analytics/VisitCounter.tsx` posts the page path to `app/api/visit/route.ts`, which stores a daily one-way hash (secret + day + IP + browser), path, device type and referrer host in `site_visits`. No IP or cookie is stored. Skips bots, Do Not Track / GPC, and /admin, /api, /account, /partner, /login, /register.
+- Migration `20261122000029_site_visits.sql` (table, `record_site_visit`, staff-only `site_visits_daily`, `site_visits_top_pages`, `site_visits_top_sources`). Must be applied before numbers appear.
+- Admin: dashboard cards (today, yesterday, 7 days) and Analytics page (30-day chart and table, top pages, sources). Optional env `VISIT_HASH_SECRET` to salt the hash.
+- Daily visitors are unique per day; summing days counts a returning person again.

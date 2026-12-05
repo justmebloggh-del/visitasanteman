@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Circle } from "lucide-react";
+import { VisitorSummary } from "@/components/admin/VisitorStats";
 import { InboxPanel } from "@/components/admin/InboxPanel";
 import { AdminHeader, StatusBadge } from "@/components/admin/ui";
 import { accommodationTypes, businessTypes, restaurantTypes } from "@/config/site";
@@ -62,6 +63,7 @@ export default async function Dashboard() {
   return (
     <>
       <AdminHeader title="Dashboard" intro="Overview of the platform." />
+      <VisitorSummary />
       <InboxPanel />
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
         {stats.map((s) => (
@@ -90,7 +92,7 @@ export default async function Dashboard() {
           </ul>
         </section>
       </div>
-      <p className="mt-6 text-xs text-muted">Revenue counts only bookings paid online and verified with the gateway. Website traffic is in Google Analytics (see Analytics).</p>
+      <p className="mt-6 text-xs text-muted">Revenue counts only bookings paid online and verified with the gateway. Visitor numbers come from the site&apos;s own anonymous counter (see Analytics).</p>
     </>
   );
 }

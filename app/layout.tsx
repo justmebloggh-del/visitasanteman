@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import { VisitCounter } from "@/components/analytics/VisitCounter";
 import { ConsentManager } from "@/components/consent/ConsentManager";
 import { Footer } from "@/components/layout/Footer";
 import { PwaRegister } from "@/components/layout/PwaRegister";
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main" className="flex-1">{children}</main>
         <Footer />
         <PwaRegister />
+        <VisitCounter />
         <WhatsAppButton number={whatsapp} />
         <ConsentManager gaId={gaId && /^G-[A-Z0-9]+$/.test(gaId) ? gaId : undefined} />
       </body>

@@ -53,6 +53,7 @@ export const privacyPolicy: LegalDoc = {
         "Bookings and payments: the details you give for a booking. Card or mobile-money details are entered with our payment provider, Paystack, and are not stored by us. Online payment is not switched on until it has been fully tested.",
         "Business listings, reviews and travel plans you create while signed in.",
         "Technical information: your IP address is used briefly to slow down repeated or abusive requests. It is held in the server's memory for a short time and is not written to our database. Our hosting provider may also keep standard server logs.",
+        "Visit counter: we count visitors with our own anonymous counter. It records the date, the page, the type of device and the website you came from. It also makes a one-way code from your IP address and browser that changes every day, so we can count you once a day. The IP address itself is not stored, no cookie is set, and we cannot identify you or follow you from one day to the next. It is skipped if your browser sends Do Not Track or Global Privacy Control.",
         "Analytics: only if you agree in the cookie banner (see the Cookie policy).",
       ] },
     { id: "use", title: "How we use it", items: [
