@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewOnMapLink } from "@/components/explore-map/ViewOnMapLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CardGrid, ContentCard, Photo, TextBlock, DetailTop } from "@/components/layout/blocks";
@@ -49,6 +50,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             <Map points={[{ id: d.id, kind: "attraction", title: d.name, href: `/destinations/${d.slug}`, lat: d.latitude!, lng: d.longitude! }]} center={[d.longitude!, d.latitude!]} zoom={12} />
             {d.directions && <p className="mt-3 max-w-3xl whitespace-pre-line text-sm">{d.directions}</p>}
             {dir && <ButtonLink href={dir} target="_blank" rel="noopener noreferrer" variant="outline" className="mt-3">Get directions</ButtonLink>}
+            {hasCoords && <ViewOnMapLink slug={d.slug} className="mt-3 ml-4" />}
           </section>
         )}
       </Container>

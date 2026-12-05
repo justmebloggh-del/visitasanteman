@@ -14,15 +14,15 @@ const turnstile = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? " https://challen
 /**
  * Content Security Policy (production only: the dev server needs eval and websockets).
  * Inline scripts are allowed because Next.js injects inline hydration scripts; everything else is restricted to this site,
- * the Supabase project, OpenStreetMap map tiles and, if configured, Google Analytics.
+ * the Supabase project, OpenStreetMap and OpenFreeMap map tiles and, if configured, Google Analytics.
  */
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${turnstile}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://tile.openstreetmap.org https://www.google-analytics.com https://www.googletagmanager.com ${supabaseOrigin ?? ""}`.trim(),
+  `img-src 'self' data: blob: https://tile.openstreetmap.org https://tiles.openfreemap.org https://www.google-analytics.com https://www.googletagmanager.com ${supabaseOrigin ?? ""}`.trim(),
   "font-src 'self' data:",
-  `connect-src 'self' https://tile.openstreetmap.org https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com ${supabaseOrigin ?? ""} ${supabaseOrigin ? supabaseOrigin.replace(/^http/, "ws") : ""}`.replace(/\s+/g, " ").trim(),
+  `connect-src 'self' https://tile.openstreetmap.org https://tiles.openfreemap.org https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com ${supabaseOrigin ?? ""} ${supabaseOrigin ? supabaseOrigin.replace(/^http/, "ws") : ""}`.replace(/\s+/g, " ").trim(),
   "worker-src 'self' blob:",
   `child-src 'self' blob:${turnstile}`,
   `frame-src 'self'${turnstile}`,

@@ -31,7 +31,7 @@ export interface NavItem { label: string; href?: string; children?: NavChild[] }
 export const mainNav: NavItem[] = [
   { label: "Explore Asanteman", children: [
     { label: "Destinations", href: "/destinations" }, { label: "Districts", href: "/districts", districts: true },
-    { label: "Attractions", href: "/attractions" },
+    { label: "Attractions", href: "/attractions" }, { label: "Explore map", href: "/explore-map" },
   ] },
   { label: "Culture & Heritage", children: [
     { label: "Culture & Heritage", href: "/culture" }, { label: "Ceremonies & festivals", href: "/culture/ceremonies" }, { label: "Cultural calendar", href: "/culture/calendar" },

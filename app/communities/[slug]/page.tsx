@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewOnMapLink } from "@/components/explore-map/ViewOnMapLink";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CardGrid, ContentCard, Gallery, Photo, TextBlock, DetailTop } from "@/components/layout/blocks";
 import { breadcrumbLd, buildMetadata, JsonLd } from "@/components/layout/seo";
@@ -59,6 +60,7 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
             <Map points={[{ id: c.id, kind: "community", title: c.name, href: `/communities/${c.slug}`, lat: c.latitude!, lng: c.longitude! }]} center={[c.longitude!, c.latitude!]} zoom={13} />
             {c.directions && <p className="mt-3 max-w-3xl whitespace-pre-line text-sm">{c.directions}</p>}
             {dir && <ButtonLink href={dir} target="_blank" rel="noopener noreferrer" variant="outline" className="mt-3">Get directions</ButtonLink>}
+            {dir && <ViewOnMapLink slug={c.slug} className="mt-3 ml-4" />}
           </section>
         )}
         {events.items.length > 0 && (

@@ -1,0 +1,12 @@
+-- Owabi Wildlife Sanctuary: description supplied by the site owner (December 2026 brief), replacing the short placeholder
+-- text loaded earlier. Each field is changed only while it is still empty or still holds that placeholder, so an editor's
+-- own wording is never overwritten. The record stays as it is (status, verification): the text is not yet checked with
+-- the Wildlife Division. The brief's mention of a canopy walkway is left out because this site has not confirmed one.
+update attractions
+set summary = case when summary is null or summary like 'Forest reserve and bird sanctuary of about 13 km²%'
+      then 'Forest reserve and bird sanctuary around the Owabi Reservoir, about 20 km from central Kumasi: nature trails, birdwatching, Mona monkeys and quiet viewpoints.' else summary end,
+    description = case when description is null or description like 'Birdlife includes the noisy pied hornbill%'
+      then E'Owabi Wildlife Sanctuary is one of the most peaceful eco-tourism destinations in the Ashanti Region. It lies about 20 km from central Kumasi and is known for its biodiversity, forest reserve, scenic water and birdwatching.\n\nThe sanctuary surrounds the Owabi Reservoir, an important water source for parts of Kumasi. The area was designated a protected wildlife sanctuary to conserve its natural ecosystem and wildlife.\n\nWhat you will find: dense forest, many bird species, monkeys and other small wildlife, nature trails, a wetland ecosystem and scenic viewpoints. It is regarded as one of Ghana''s important eco-tourism and conservation sites.\n\nWildlife and birds: the sanctuary is home to numerous bird species and is an important habitat for migratory birds. Visitors may also see Mona monkeys, antelopes, reptiles, butterflies and wetland birds, which makes it one of the notable birdwatching places near Kumasi.\n\nWho it suits: nature lovers, families, schools, students and researchers, photographers and anyone looking for a quiet outdoor day.\n\nBest time to visit: morning and late afternoon.' else description end,
+    activities = case when cardinality(activities) = 0 then array['Nature walks', 'Birdwatching', 'Photography', 'Learning about conservation'] else activities end,
+    sources = coalesce(sources, 'Description supplied by the VisitAsanteman team. Not yet verified with the Wildlife Division. Confirm access, permits and fees before you travel.')
+where slug = 'owabi-wildlife-sanctuary-and-arboretum';

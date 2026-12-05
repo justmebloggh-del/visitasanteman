@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewOnMapLink } from "@/components/explore-map/ViewOnMapLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navigation, Phone } from "lucide-react";
@@ -79,6 +80,7 @@ export default async function AttractionPage({ params }: { params: Promise<{ slu
         <aside className="space-y-6">
           <div className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-5">
             {dir && <ButtonLink href={dir} target="_blank" rel="noopener noreferrer"><Navigation className="size-4" aria-hidden />Get directions</ButtonLink>}
+            {hasCoords && <ViewOnMapLink slug={a.slug} className="justify-center" />}
             {a.contact_phone && <ButtonLink href={`tel:${a.contact_phone.replace(/\s/g, "")}`} variant="outline"><Phone className="size-4" aria-hidden />{a.contact_phone}</ButtonLink>}
             {a.contact_email && <ButtonLink href={`mailto:${a.contact_email}`} variant="outline">Email</ButtonLink>}
             {!dir && !a.contact_phone && !a.contact_email && <p className="text-sm text-muted">Contact details have not been published yet.</p>}

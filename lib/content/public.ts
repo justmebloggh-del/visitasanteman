@@ -1,4 +1,4 @@
-import { asMedia, destinationImages } from "@/config/images";
+import { asMedia, attractionImages, destinationImages } from "@/config/images";
 import { listingSection, listingTypeLabels, PAGE_SIZE, type ListingType } from "@/config/site";
 import { supabaseConfigured } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/server";
@@ -96,7 +96,7 @@ export async function listAttractions(o: { q?: string; category?: string; commun
     if (o.destination) q = q.eq("destination_id", await destinationId(o.destination));
     const { data, count, error } = await q.range(from, to);
     if (error) throw error;
-    return paged((data ?? []) as unknown as Attraction[], count ?? 0, page);
+    return paged(((data ?? []) as unknown as Attraction[]).map(withAttractionCover), count ?? 0, page);
   } catch (e) {
     console.error("[content:attractions]", e);
     return paged<Attraction>([], 0, page);
@@ -105,7 +105,12 @@ export async function listAttractions(o: { q?: string; category?: string; commun
 
 export async function getAttraction(slug: string) {
   const rows = await run<Attraction[]>("attraction", () => sb().from("attractions").select(ATTRACTION).eq("slug", slug).limit(1) as never, []);
-  return rows[0] ?? null;
+  return rows[0] ? withAttractionCover(rows[0]) : null;
+}
+
+/** An attraction without an uploaded cover shows its built-in picture, if there is one (config/images.ts). */
+function withAttractionCover(a: Attraction): Attraction {
+  return a.cover || !attractionImages[a.slug] ? a : { ...a, cover: asMedia(attractionImages[a.slug]) };
 }
 
 export const getAttractionCategories = () =>

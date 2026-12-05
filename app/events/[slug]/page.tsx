@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewOnMapLink } from "@/components/explore-map/ViewOnMapLink";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, Facts, Gallery, Photo, TextBlock, VideoGallery, DetailTop } from "@/components/layout/blocks";
 import { breadcrumbLd, buildMetadata, JsonLd } from "@/components/layout/seo";
@@ -50,7 +51,8 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           <Gallery images={gallery} />
           <VideoGallery videos={videos} />
           {hasCoords && <section><h2 className="mb-3 text-2xl font-semibold text-forest">Location</h2>
-            <Map points={[{ id: e.id, kind: "event", title: e.title, href: `/events/${e.slug}`, lat: e.latitude!, lng: e.longitude! }]} center={[e.longitude!, e.latitude!]} zoom={14} /></section>}
+            <Map points={[{ id: e.id, kind: "event", title: e.title, href: `/events/${e.slug}`, lat: e.latitude!, lng: e.longitude! }]} center={[e.longitude!, e.latitude!]} zoom={14} />
+            <ViewOnMapLink slug={e.slug} className="mt-2" /></section>}
         </div>
         <aside className="space-y-6">
           <Facts items={[

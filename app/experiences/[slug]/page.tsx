@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewOnMapLink } from "@/components/explore-map/ViewOnMapLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BadgeCheck, Clock, Users } from "lucide-react";
@@ -54,7 +55,8 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
           <Reviews {...reviews} />
           {hasCoords && (
             <section><h2 className="mb-3 text-2xl font-semibold text-forest">Meeting point</h2>
-              <Map points={[{ id: e.id, kind: "experience", title: e.title, href: `/experiences/${e.slug}`, lat: e.latitude!, lng: e.longitude! }]} center={[e.longitude!, e.latitude!]} zoom={14} /></section>
+              <Map points={[{ id: e.id, kind: "experience", title: e.title, href: `/experiences/${e.slug}`, lat: e.latitude!, lng: e.longitude! }]} center={[e.longitude!, e.latitude!]} zoom={14} />
+              <ViewOnMapLink slug={e.slug} className="mt-2" /></section>
           )}
         </div>
         <aside className="space-y-6">

@@ -1,0 +1,11 @@
+-- Lake Bosomtwe: description supplied by the site owner (October 2026 brief), replacing the short placeholder text loaded earlier.
+-- Only rows that still hold the earlier placeholder (or nothing) are changed, so an editor's own wording is never overwritten.
+-- The record stays as it is (status, verification): the text is not yet checked with the traditional authority or the
+-- Ghana Tourism Authority. Facts the brief states that this site has not checked (crater depth) are left out on purpose.
+update destinations
+set summary = 'Ghana''s only natural lake, in a meteorite crater about 10.5 km wide, 31 km south-east of Kumasi. Hills, fishing and farming villages, boat rides, hiking and bird-watching.',
+    description = E'Lake Bosomtwe is Ghana''s only natural lake and one of the most popular places to visit in the Ashanti Region. Surrounded by scenic hills and traditional communities, it offers a peaceful setting for relaxing, boat rides, photography and eco-tourism.\n\nFormation: the lake is thought to have formed about 1.07 million years ago inside a meteorite crater roughly 10.5 km wide. It is an endorheic lake: no streams flow in or out, and its level depends on rainfall and evaporation.\n\nLegend: according to oral tradition, a hunter named Akora Bompe found the lake in 1648 while following an injured antelope.\n\nCultural significance: the Ashanti regard the lake as a deity. Traditional belief holds that the souls of the dead come here to bid farewell to Asase Yaa, the earth goddess.\n\nWhat to do: Abono is the main shoreline settlement and the usual starting point, with local food vendors, resting places and a police presence. The green crater walls suit hiking, bird-watching and nature walks. Because the lake is held sacred, traditional dugout canoes are taboo; local fishermen and boaters use large flat wooden planks called padua.',
+    directions = E'By road from Kumasi, about 1 to 1.5 hours. An SUV or 4x4 is recommended, because parts of the road can be unpaved or hard going depending on the weather.',
+    sources = 'Description supplied by the VisitAsanteman team. Not yet verified with the local traditional authority or the Ghana Tourism Authority.'
+where slug = 'lake-bosomtwe'
+  and (description is null or description like '%Source: touringghana.com (undated, unverified)%');

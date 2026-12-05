@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = (p: string) => `${SITE_URL}${p}`;
   const count = (t: string) => s.listings.filter((l) => listingSection(l.type) === t).length;
   // /gallery always shows the built-in photographs, so it is always worth indexing.
-  const always = ["", "/manhyia", "/map", "/contact", "/partner", "/partner-with-us", "/advertise", "/travel-planner", "/gallery"];
+  const always = ["", "/manhyia", "/map", "/explore-map", "/contact", "/partner", "/partner-with-us", "/advertise", "/travel-planner", "/gallery"];
   const sections: [string, number][] = [
     ["/attractions", s.attractions.length], ["/districts", s.districts.length], ["/destinations", s.destinations.length], ["/communities", s.communities.length],
     ["/accommodation", count("accommodation")], ["/restaurants", count("restaurants")], ["/venues", count("venues")], ["/markets", count("markets")],

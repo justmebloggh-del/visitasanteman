@@ -1,4 +1,5 @@
 import type { FieldDef, ResourceDef } from "@/config/admin-resources";
+import { COORD_LIMITS } from "@/config/map";
 import { safeUrl, slugify } from "@/lib/utils";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -44,6 +45,9 @@ function parseField(f: FieldDef, fd: FormData): { value?: unknown; error?: strin
       const n = Number(raw);
       const lim = f.type === "lat" ? 90 : 180;
       if (!Number.isFinite(n) || Math.abs(n) > lim) return { error: `${f.label} must be between -${lim} and ${lim}` };
+      // Every place on the site is in or near the Ashanti Region: a point outside this box is almost always a typing mistake.
+      const [lo, hi] = f.type === "lat" ? [COORD_LIMITS.latMin, COORD_LIMITS.latMax] : [COORD_LIMITS.lngMin, COORD_LIMITS.lngMax];
+      if (n < lo || n > hi) return { error: `${f.label} ${n} is outside the Ashanti Region area (${lo} to ${hi}). Check the digits and the minus sign.` };
       return { value: Math.round(n * 1e6) / 1e6 };
     }
     case "select": {

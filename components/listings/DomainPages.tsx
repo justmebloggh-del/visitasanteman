@@ -1,4 +1,5 @@
 import { PageTop } from "@/components/banners/PageTop";
+import { ViewOnMapLink } from "@/components/explore-map/ViewOnMapLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle } from "lucide-react";
@@ -92,6 +93,7 @@ export async function DomainDetail({ cfg, slug }: { cfg: DomainCfg; slug: string
               <h2 className="mb-3 text-2xl font-semibold text-forest">Location</h2>
               <Map points={[{ id: r.id, kind: "business", title: r.name, href: `${cfg.base}/${r.slug}`, lat: r.latitude!, lng: r.longitude! }]} center={[r.longitude!, r.latitude!]} zoom={14} />
               {dir && <a href={dir} className="mt-3 inline-block text-sm text-lake-dark underline" target="_blank" rel="noopener noreferrer">Get directions</a>}
+              {dir && <ViewOnMapLink slug={r.slug} className="mt-3 ml-4" />}
             </section>
           )}
           <SourceNote organisation={r.source_organisation} url={r.source_url} publishedAt={r.source_published_at} checkedAt={r.researched_at} />

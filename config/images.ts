@@ -24,6 +24,12 @@ const raw = {
   lake: { src: at("Lake Bosomtwe.jpeg"), width: 415, height: 739, position: "center 45%",
     alt: "Aerial view of a large, deep-blue crater lake ringed by forested hills, with a small settlement along its shore",
     caption: "Lake Bosomtwe from above" },
+  lakeShore: { src: at("lake-bosomtwe-shore.webp"), width: 1024, height: 678, position: "center 60%",
+    alt: "A calm lake under a cloudy sky, with forested hills along the far shore and trees and a small landing place on the right",
+    caption: "Lake Bosomtwe and the forested crater hills" },
+  monkeys: { src: at("owabi-monkeys.webp"), width: 1024, height: 993, position: "center 40%",
+    alt: "Three monkeys with brown backs, white chests and dark limbs sitting on a gravel path, with green leaves behind them",
+    caption: "Monkeys at Owabi Wildlife Sanctuary" },
   festival: { src: at("Asante festivals and cultural celebrations.jpeg"), width: 415, height: 739, position: "center 50%",
     alt: "Aerial view of a large outdoor gathering: decorated umbrellas and crowds in colourful cloth seated in rows",
     caption: "A cultural gathering seen from above" },
@@ -80,7 +86,10 @@ export const categoryImages: Record<string, ImageKey> = {
   "cultural-historical": "regalia", recreation: "jetty",
 };
 
-export const destinationImages: Record<string, ImageKey> = { "lake-bosomtwe": "lake" };
+/** Built-in picture for one attraction, by slug, used only while the attraction has no uploaded cover. */
+export const attractionImages: Record<string, ImageKey> = { "owabi-wildlife-sanctuary-and-arboretum": "monkeys" };
+
+export const destinationImages: Record<string, ImageKey> = { "lake-bosomtwe": "lakeShore" };
 
 /** Picture shown under the banner of a CMS page, by page slug (only when the page has text and no uploaded cover). */
 export const pageImages: Record<string, ImageKey> = {

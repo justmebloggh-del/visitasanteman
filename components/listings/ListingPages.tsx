@@ -1,4 +1,5 @@
 import { PageTop } from "@/components/banners/PageTop";
+import { ViewOnMapLink } from "@/components/explore-map/ViewOnMapLink";
 import { notFound } from "next/navigation";
 import { BadgeCheck, Globe, Mail, MessageCircle, Navigation, Phone } from "lucide-react";
 import { SourceNote } from "@/components/listings/AccessNotice";
@@ -196,6 +197,7 @@ export async function ListingDetail({ group, slug }: { group: Group; slug: strin
               <h2 className="mb-3 text-2xl font-semibold text-forest">Location</h2>
               <Map points={[{ id: listing.id, kind: isFood ? "restaurant" : isStay ? "accommodation" : "business", title: listing.name, href: `/${group.detail}/${listing.slug}`, lat: listing.latitude!, lng: listing.longitude! }]}
                 center={[listing.longitude!, listing.latitude!]} zoom={14} />
+              <ViewOnMapLink slug={listing.slug} className="mt-2" />
               {listing.directions && <p className="mt-3 whitespace-pre-line text-sm text-ink/90">{listing.directions}</p>}
             </section>
           )}
