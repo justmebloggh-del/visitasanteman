@@ -17,6 +17,7 @@ export interface FieldDef {
   approverOnly?: boolean;                           // regional editors and admins only (verification, publishing)
   group?: "main" | "details" | "location" | "contact";
   max?: number;
+  allOption?: string;                               // relation only: extra choice meaning "every one"; saved as all_districts = true
 }
 
 export interface ResourceDef {
@@ -632,7 +633,7 @@ resources.push({
     { name: "authority_approved", label: "Traditional authority or organiser has approved the public information", type: "checkbox", approverOnly: true, group: "main", hint: "Required before publishing. Tick only after the responsible authority has agreed what may be shown." },
     { name: "show_preview", label: "List publicly as awaiting approval", type: "checkbox", group: "main", hint: "While a ceremony is not published, visitors can still see its name, type, short summary and usual timing marked 'Awaiting approval'. Tick only if that is acceptable. Never shows a confirmed date." },
     { name: "traditional_area_id", label: "Traditional area", type: "relation", relation: { table: "traditional_areas", label: "name" }, group: "main" },
-    community, area,
+    community, { ...area, allOption: "All districts in Asanteman", hint: "Required before publishing. Choose “All districts in Asanteman” for a festival or ceremony celebrated everywhere. If left blank it is taken from the community." },
     { name: "organiser", label: "Traditional authority or organiser", type: "text", group: "main" },
     { name: "summary", label: "Short summary", type: "textarea", group: "main", max: 400 },
     { name: "significance", label: "Significance and history (verified only)", type: "textarea", group: "details", hint: "Do not write cultural meaning from memory. Use cited sources or custodians, and record who reviewed it." },

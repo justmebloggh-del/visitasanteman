@@ -420,7 +420,8 @@ export async function listCeremonies(o: { when?: "upcoming" | "all"; month?: str
     } else q = q.order("name");
     if (o.kind) q = q.eq("kind", o.kind);
     if (o.q) q = q.ilike("name", `%${cleanTerm(o.q)}%`);
-    if (o.area) q = q.eq("administrative_area_id", await areaId(o.area));
+    // A district filter also shows the ceremonies celebrated by every district.
+    if (o.area) q = q.or(`administrative_area_id.eq.${await areaId(o.area)},all_districts.is.true`);
     const { data, count, error } = await q.range(from, to);
     if (error) throw error;
     return paged((data ?? []) as unknown as Ceremony[], count ?? 0, page);

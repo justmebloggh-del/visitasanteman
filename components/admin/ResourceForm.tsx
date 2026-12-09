@@ -37,6 +37,7 @@ function control(f: FieldDef, value: unknown, error: string | undefined, options
     case "relation": return (
       <Select {...common} defaultValue={(value as string) ?? ""}>
         <option value="">{f.required ? "Choose…" : "None"}</option>
+        {f.allOption && <option value="all">{f.allOption}</option>}
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </Select>
     );
@@ -80,7 +81,7 @@ export function ResourceForm({ def, id, initial, relations, isAdmin, canApprove,
                 return (
                   <Field key={f.name} label={f.type === "checkbox" ? "" : f.label} htmlFor={f.name} error={err[f.name]}
                     hint={locked ? (f.approverOnly ? "Only regional editors and administrators can change this." : "Only administrators can change this.") : f.hint} className={wide || f.type === "checkbox" ? "sm:col-span-2" : undefined}>
-                    {control(f, initial[f.name], err[f.name], f.relation ? relations[f.name] ?? [] : [], locked)}
+                    {control(f, f.allOption && initial.all_districts ? "all" : initial[f.name], err[f.name], f.relation ? relations[f.name] ?? [] : [], locked)}
                   </Field>
                 );
               })}

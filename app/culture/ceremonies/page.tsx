@@ -42,7 +42,7 @@ export default async function CeremoniesPage({ searchParams }: { searchParams: P
             {result.items.map((c) => {
               const w = ceremonyWhen(c);
               return <ContentCard key={c.id} href={`/culture/ceremonies/${c.slug}`} title={c.name} summary={c.summary} media={c.cover}
-                meta={[ceremonyKindLabels[c.kind], c.traditional_area?.name ?? c.community?.name ?? c.area?.name, w ? w.date : "Date to be confirmed"].filter(Boolean).join(" · ")} />;
+                meta={[ceremonyKindLabels[c.kind], c.traditional_area?.name ?? c.community?.name ?? c.area?.name ?? (c.all_districts ? "All districts" : null), w ? w.date : "Date to be confirmed"].filter(Boolean).join(" · ")} />;
             })}
           </CardGrid>
         )}

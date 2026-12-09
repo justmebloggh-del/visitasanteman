@@ -86,3 +86,6 @@ Part B only on confirmation; otherwise deployment preparation once accounts exis
 - Migration `20261122000029_site_visits.sql` (table, `record_site_visit`, staff-only `site_visits_daily`, `site_visits_top_pages`, `site_visits_top_sources`). Must be applied before numbers appear.
 - Admin: dashboard cards (today, yesterday, 7 days) and Analytics page (30-day chart and table, top pages, sources). Optional env `VISIT_HASH_SECRET` to salt the hash.
 - Daily visitors are unique per day; summing days counts a returning person again.
+
+## Ceremonies celebrated by all districts
+- The district choice on "Ceremonies and festivals" has "All districts in Asanteman" (`ceremonies.all_districts`, migration `20261122000030`). Such records publish without a district, appear under every district filter, and are labelled on the public pages. Apply the migration before deploying, or saving a ceremony fails.

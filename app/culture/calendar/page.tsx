@@ -59,7 +59,7 @@ export default async function CulturalCalendar({ searchParams }: { searchParams:
                     </div>
                     <div>
                       <h3 className="font-serif text-lg font-semibold text-forest">{c.name}</h3>
-                      <p className="mt-1 text-sm text-muted">{[ceremonyKindLabels[c.kind], c.traditional_area?.name ?? c.community?.name ?? c.area?.name, w.time].filter(Boolean).join(" · ")}</p>
+                      <p className="mt-1 text-sm text-muted">{[ceremonyKindLabels[c.kind], c.traditional_area?.name ?? c.community?.name ?? c.area?.name ?? (c.all_districts ? "All districts" : null), w.time].filter(Boolean).join(" · ")}</p>
                     </div>
                   </Link>
                 </li>

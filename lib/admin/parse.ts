@@ -100,6 +100,10 @@ export function parseResourceForm(def: ResourceDef, fd: FormData, o: { isAdmin: 
     // Admin-only fields are ignored from editors, whatever the browser sends.
     if (f.adminOnly && !o.isAdmin) continue;
     if (f.approverOnly && !o.canApprove) continue;
+    if (f.allOption) {
+      values.all_districts = str(fd, f.name) === "all";
+      if (values.all_districts) { values[f.name] = null; continue; }
+    }
     const r = parseField(f, fd);
     if (r.error) errors[f.name] = r.error;
     else values[f.name] = r.value;
@@ -135,7 +139,7 @@ export function parseResourceForm(def: ResourceDef, fd: FormData, o: { isAdmin: 
   }
 
   // Friendly version of the database publish guard (the database still enforces it).
-  if (def.area && values.status === "published" && !values.administrative_area_id && !values.community_id && !values.destination_id) {
+  if (def.area && values.status === "published" && !values.all_districts && !values.administrative_area_id && !values.community_id && !values.destination_id) {
     errors.administrative_area_id = "Choose a district, municipality or metropolis (or a community) before publishing";
   }
   if (def.key === "articles" && values.status === "published" && !values.published_at) {

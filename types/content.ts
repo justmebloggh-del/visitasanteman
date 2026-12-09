@@ -29,6 +29,7 @@ export interface Ceremony extends Seo, Cover {
   source_organisation: string | null; source_url: string | null; source_published_at: string | null; researched_at: string | null;
   traditional_area: { name: string; slug: string } | null; community: { name: string; slug: string } | null;
   area: { name: string; slug: string } | null; administrative_area_id: string | null; community_id: string | null;
+  all_districts?: boolean;   // celebrated by every district in Asanteman
 }
 
 export interface Attraction extends Seo, Cover {

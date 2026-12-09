@@ -69,6 +69,7 @@ export default async function CeremonyPage({ params }: { params: Promise<{ slug:
             { label: "Phone", value: c.contact_phone },
             { label: "Email", value: c.contact_email },
           ]} />
+          {c.all_districts && <p className="text-sm">Districts: All districts in Asanteman</p>}
           {c.area && <p className="text-sm">District: <Link href={`/districts/${c.area.slug}`} className="text-lake-dark underline">{c.area.name}</Link></p>}
           {announce && <p className="text-sm"><a href={announce} className="text-lake-dark underline" target="_blank" rel="noopener noreferrer">Official announcement</a></p>}
           <p className="text-sm">Share: <a className="text-lake-dark underline" target="_blank" rel="noopener noreferrer" href={share("https://wa.me/?text=")}>WhatsApp</a> · <a className="text-lake-dark underline" target="_blank" rel="noopener noreferrer" href={share("https://www.facebook.com/sharer/sharer.php?u=")}>Facebook</a></p>
