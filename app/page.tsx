@@ -274,6 +274,8 @@ export default async function HomePage() {
             { href: "/travel-planner", title: "Travel planner", text: "Choose places and arrange them into a day-by-day plan you can save and share." },
             { href: "/travel-guide", title: "Travel guide", text: "Practical information for getting here and getting around." },
             { href: "/map", title: "Tourism map", text: "See places with verified locations on an interactive map." },
+            { href: "/travel-tips", title: "Tips before you go", text: "Climate, money, etiquette, health and more, in short points." },
+            { href: "/faq", title: "Questions visitors ask", text: "When to come, Akwasidae, visas, getting to Kumasi and more." },
           ].map((c) => (
             <li key={c.href}><Link href={c.href} className="block h-full rounded-2xl border border-line bg-white p-6 transition hover:shadow-md">
               <h3 className="font-serif text-xl font-semibold text-forest">{c.title}</h3><p className="mt-2 text-sm text-muted">{c.text}</p>

@@ -16,8 +16,8 @@ const kinds = [
   ["investment", "Investment"],
 ] as const;
 
-export function EnquiryForm({ kind = "general", listingId, experienceId, investmentId, subject, showDates, showOrganisation, lockKind }: {
-  kind?: string; listingId?: string; experienceId?: string; investmentId?: string; subject?: string; showDates?: boolean; showOrganisation?: boolean; lockKind?: boolean;
+export function EnquiryForm({ kind = "general", listingId, experienceId, investmentId, subject, showDates, showOrganisation, lockKind, interests }: {
+  kind?: string; listingId?: string; experienceId?: string; investmentId?: string; subject?: string; showDates?: boolean; showOrganisation?: boolean; lockKind?: boolean; interests?: readonly string[];
 }) {
   const [state, action] = useActionState<FormState, FormData>(submitEnquiry, {});
   const err = state.errors ?? {};
@@ -34,6 +34,11 @@ export function EnquiryForm({ kind = "general", listingId, experienceId, investm
           <Select id="kind" name="kind" defaultValue={kind}>
             {kinds.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </Select>
+        </Field>
+      )}
+      {interests && (
+        <Field label="What do you need?" htmlFor="interest">
+          <Select id="interest" name="interest" defaultValue={interests[0]}>{interests.map((i) => <option key={i} value={i}>{i}</option>)}</Select>
         </Field>
       )}
       {listingId && <input type="hidden" name="listing_id" value={listingId} />}

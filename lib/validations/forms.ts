@@ -14,6 +14,7 @@ export const enquirySchema = z.object({
   experience_id: z.string().uuid().optional().or(z.literal("")),
   investment_id: z.string().uuid().optional().or(z.literal("")),
   organisation: text(150).optional().or(z.literal("")),
+  interest: text(80).optional().or(z.literal("")),   // heritage and homecoming enquiries
   // Optional request details (dates, guests). Kept in a JSON column.
   date_from: text(10).optional().or(z.literal("")),
   date_to: text(10).optional().or(z.literal("")),

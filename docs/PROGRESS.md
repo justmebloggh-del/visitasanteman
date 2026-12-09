@@ -89,3 +89,7 @@ Part B only on confirmation; otherwise deployment preparation once accounts exis
 
 ## Ceremonies celebrated by all districts
 - The district choice on "Ceremonies and festivals" has "All districts in Asanteman" (`ceremonies.all_districts`, migration `20261122000030`). Such records publish without a district, appear under every district filter, and are labelled on the public pages. Apply the migration before deploying, or saving a ceremony fails.
+
+## Travel tips, common questions, heritage enquiry
+- `/travel-tips` and `/faq` are built from `config/travel-help.ts`; practical statements repeat the site's travel pages. Add new facts only with a source.
+- The two homecoming pages (`/international/come-home-to-ashanti`, `/international/heritage-travel`) have an enquiry form with "What do you need?". Messages arrive in Admin, Enquiries (kind "experience"), headed with the interest, guests and dates. No database change.

@@ -26,13 +26,16 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
   if (d.date_to) details.date_to = d.date_to;
   if (d.guests) details.guests = d.guests;
   if (d.organisation) details.organisation = d.organisation;
+  if (d.interest) details.interest = d.interest;
+  // The interest heads the message so staff see it in Admin and in notification emails.
+  const message = d.interest ? `Interest: ${d.interest}${d.guests ? ` · Guests: ${d.guests}` : ""}${d.date_from ? ` · From: ${d.date_from}` : ""}${d.date_to ? ` · To: ${d.date_to}` : ""}\n\n${d.message}`.slice(0, 4000) : d.message;
 
   const { error } = await createPublicClient().from("enquiries").insert({
     kind: d.kind,
     name: d.name,
     email: d.email,
     phone: d.phone || null,
-    message: d.message,
+    message,
     listing_id: d.listing_id || null,
     experience_id: d.experience_id || null,
     investment_id: d.investment_id || null,
@@ -65,7 +68,7 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
     await sendEmail({
       to: notify, replyTo: d.email,
       subject: `New ${d.kind.replace("_", " ")} enquiry from ${d.name}`,
-      text: `${d.message}\n\nFrom: ${d.name} <${d.email}> ${d.phone ?? ""}\nDetails: ${JSON.stringify(details)}`,
+      text: `${message}\n\nFrom: ${d.name} <${d.email}> ${d.phone ?? ""}\nDetails: ${JSON.stringify(details)}`,
     });
   }
   return { ok: true, message: "Thank you. Your message has been sent and we will reply by email." };

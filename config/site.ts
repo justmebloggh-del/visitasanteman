@@ -43,6 +43,7 @@ export const mainNav: NavItem[] = [
   { label: "Plan Your Visit", children: [
     { label: "Why Asanteman", href: "/why-ashanti" }, { label: "Getting Around", href: "/getting-around" }, { label: "Travel Information", href: "/travel-information" },
     { label: "Visa and Entry", href: "/visa-and-entry" }, { label: "Travel Planner", href: "/travel-planner" }, { label: "Travel Guide", href: "/travel-guide" },
+    { label: "Travel Tips", href: "/travel-tips" }, { label: "Common Questions", href: "/faq" },
   ] },
   { label: "International", children: [
     { label: "VisitAsanteman International", href: "/international" }, { label: "Come Home to Ashanti", href: "/international/come-home-to-ashanti" },
