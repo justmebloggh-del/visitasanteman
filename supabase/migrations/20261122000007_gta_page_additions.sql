@@ -30,7 +30,7 @@ Akwasidae, Papa, Kente, Nkyidwo and Adae Kese are named as festivals honouring p
 ('travel-guide', $b$
 
 ## Natural attractions
-The Ghana Tourism Authority names Lake Bosomtwi, Owabi Wildlife Sanctuary, Bobiri Forest Reserve (which has an arboretum) and Bomfobiri Wildlife Sanctuary (known for a seasonal waterfall). Monkeys and butterflies are mentioned among the wildlife.
+The Ghana Tourism Authority names Lake Bosomtwe, Owabi Wildlife Sanctuary, Bobiri Forest Reserve (which has an arboretum) and Bomfobiri Wildlife Sanctuary (known for a seasonal waterfall). Monkeys and butterflies are mentioned among the wildlife.
 
 ## Shopping
 Kejetia Market is described as the largest open-air market in West Africa. Haggling is a normal part of shopping there.

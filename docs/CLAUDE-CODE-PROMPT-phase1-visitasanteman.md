@@ -63,7 +63,7 @@ Using the existing config-driven pattern in `config/admin-resources.ts`, add adm
 ## 6. Step 4: rebrand
 
 - Brand name **VisitAsanteman** (written exactly this way; display name "Visit Asanteman"). Tagline: **Discover Ashanti. Experience Our Heritage.**
-- Replace the Lake Bosomtwe identity across `config/site.ts`, `app/layout.tsx`, `app/manifest.ts`, `public/sw.js` (including cache names), header, footer, page titles and descriptions, `lib/ai/assistant.ts` prompt, `supabase/config.toml` project id, README, docs and tests. Search for `bosomtwe`, `bosomtwi` and `lake` case-insensitively and decide each occurrence deliberately. Keep Lake Bosomtwe wherever it correctly refers to the destination.
+- Replace the Lake Bosomtwe identity across `config/site.ts`, `app/layout.tsx`, `app/manifest.ts`, `public/sw.js` (including cache names), header, footer, page titles and descriptions, `lib/ai/assistant.ts` prompt, `supabase/config.toml` project id, README, docs and tests. Search for `bosomtwe`, `bosomtwe` and `lake` case-insensitively and decide each occurrence deliberately. Keep Lake Bosomtwe wherever it correctly refers to the destination.
 - Update stored copy (homepage sections, site settings, pages, map centre to a regional view) through a **new migration**, and also update `seed.sql` for fresh databases.
 - Design tokens: keep the palette (#174B35 forest green, #D5A642 heritage gold, #287D9B blue, #8B6845 brown, #FFFFFF, #F5F7F3). I have not supplied a VisitAsanteman logo: use a clean text wordmark in the brand colours behind a single replaceable component and file path, so the real logo drops in later. Do not invent or imitate Adinkra or other protected or sacred symbols.
 - Rename `package.json` name from `scaf` to `visitasanteman`.

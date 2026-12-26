@@ -35,7 +35,7 @@ Recommendation: evolve this codebase. Do not restart.
 Auth and role helpers, RLS framework, `media` and `media_links`, `listings` (hotels, restaurants, operators), `room_types`, `menu_items`, bookings and payments, reviews, planner, investment (stage and source rules), advertising, enquiries, newsletter, admin framework (`config/admin-resources.ts`), partner portal, SEO helpers, PWA, tests.
 
 ### Change
-1. **Brand and copy**: 83 occurrences of "Bosomtwe/Bosomtwi" across about 40 files. Key ones: `config/site.ts`, `app/layout.tsx`, `app/manifest.ts`, `public/sw.js`, header and footer, every list-page title, `lib/ai/assistant.ts` prompt, `supabase/config.toml`, seed rows, `README`, docs, two tests. Logo: `public/brand/logo.png` and root `Visit Lake Bosomtwe Logo.png`.
+1. **Brand and copy**: 83 occurrences of "Bosomtwe/Bosomtwe" across about 40 files. Key ones: `config/site.ts`, `app/layout.tsx`, `app/manifest.ts`, `public/sw.js`, header and footer, every list-page title, `lib/ai/assistant.ts` prompt, `supabase/config.toml`, seed rows, `README`, docs, two tests. Logo: `public/brand/logo.png` and root `Visit Lake Bosomtwe Logo.png`.
 2. **Homepage and navigation**: rebuild around the region (brief section 5); 11-item menu plus "Plan Your Visit".
 3. **Copy in `homepage_sections`, `site_settings`, `pages`** (stored in the database, so the seed change alone will not update an existing database; a new migration is needed).
 4. **Map default**: `site_settings.map` centre is Lake Bosomtwe; it should become a regional view.

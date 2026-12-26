@@ -9,6 +9,6 @@ insert into homepage_sections (key, title, subtitle, is_enabled, sort_order, con
   {"title":"Manhyia Palace","text":"The royal seat of the Asantehene in Kumasi, now also a museum.","href":"/culture/history"},
   {"title":"Kente and crafts","text":"Kente weaving at Bonwire, Adinkra at Ntonso, woodcarving at Ahwiaa.","href":"/culture"},
   {"title":"Akwasidae","text":"A Sunday ceremony remembering the ancestors, repeating every 40 to 42 days.","href":"/culture/festivals"},
-  {"title":"Lake and forest","text":"Lake Bosomtwi, Bobiri, Owabi and Bomfobiri.","href":"/attractions"},
+  {"title":"Lake and forest","text":"Lake Bosomtwe, Bobiri, Owabi and Bomfobiri.","href":"/attractions"},
   {"title":"Getting here","text":"By air to Kumasi or by road, about 200 km from Accra.","href":"/getting-around"}]}')
 on conflict (key) do nothing;

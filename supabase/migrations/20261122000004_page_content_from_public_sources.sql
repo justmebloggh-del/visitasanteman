@@ -18,7 +18,7 @@ Asanteman is the homeland of the Asante, the dominant group among the Akan peopl
 - **Walk through Kejetia Market**, often described as the largest open-air market in West Africa, with more than 10,000 stalls and shops.
 - **See the Asante crafts**, including kente weaving at Bonwire, Adinkra cloth printing at Ntonso and wood carving at Ahwiaa.
 - **Time your visit with an Adae ceremony**, held on a repeating 40 to 42 day cycle (see the Cultural calendar).
-- **Get into nature** at Lake Bosumtwi, Bobiri Forest Butterfly Sanctuary, Owabi Forest Reserve and Bird Sanctuary, Bomfobiri Wildlife Sanctuary and Kogyae Strict Nature Reserve.
+- **Get into nature** at Lake Bosomtwe, Bobiri Forest Butterfly Sanctuary, Owabi Forest Reserve and Bird Sanctuary, Bomfobiri Wildlife Sanctuary and Kogyae Strict Nature Reserve.
 
 ## Plan well
 Use the [Travel Planner](/travel-planner) to build an itinerary, read [Getting Around](/getting-around) for how to reach and move around the region, and check [Visa and Entry](/visa-and-entry) before you book.$b$,
@@ -133,7 +133,7 @@ $b$## Getting to Asanteman
 Kumasi is a large, busy city. Taxis and ride-hailing apps are the simplest way for visitors to move between sights, and many guides offer day tours that include transport. Agree the fare before a taxi trip. Allow extra time on market days and at rush hour.
 
 ## Moving between districts
-Most attractions outside Kumasi, such as the craft villages and Lake Bosumtwi, are reached by road. A hired car with a driver or an organised tour is the easiest option for a first visit.
+Most attractions outside Kumasi, such as the craft villages and Lake Bosomtwe, are reached by road. A hired car with a driver or an organised tour is the easiest option for a first visit.
 
 ## Good to know
 - Rainy seasons are major (March to July) and minor (September to November). Some roads are harder after heavy rain.
@@ -194,7 +194,7 @@ VisitAsanteman cannot issue visas or confirm that you will be admitted.$b$,
 $b$A short guide to planning a trip to Asanteman.
 
 ## 1. Choose your focus
-Heritage and royal culture in Kumasi, craft villages, markets, nature around Lake Bosumtwi and the forest reserves, or a mix.
+Heritage and royal culture in Kumasi, craft villages, markets, nature around Lake Bosomtwe and the forest reserves, or a mix.
 
 ## 2. Pick your dates
 Adae ceremonies repeat on a 40 to 42 day cycle, and the biggest festival, Adae Kese, falls on the last Akwasidae of the year. See the [Cultural calendar](/culture/calendar) and [Events](/events). Remember the rainy seasons: March to July and September to November.
@@ -209,7 +209,7 @@ Browse [Where to stay](/accommodation) and [Food and dining](/restaurants).
 Use the [Travel Planner](/travel-planner) or a ready-made [itinerary](/travel-planner/itineraries).
 
 ## Must-see starting points
-Manhyia Palace Museum, Centre for National Culture and the Prempeh II Jubilee Museum, Fort Kumasi, Kejetia Market, Bonwire, Ntonso and Ahwiaa, and Lake Bosumtwi.$b$,
+Manhyia Palace Museum, Centre for National Culture and the Prempeh II Jubilee Museum, Fort Kumasi, Kejetia Market, Bonwire, Ntonso and Ahwiaa, and Lake Bosomtwe.$b$,
  'A step-by-step travel guide for planning a trip to Asanteman.',
  'Compiled from public sources: Wikipedia (Kumasi, Ashanti Region, Akwasidae Festival). Awaits review by the regional tourism office',
  'https://en.wikipedia.org/wiki/Ashanti_Region');

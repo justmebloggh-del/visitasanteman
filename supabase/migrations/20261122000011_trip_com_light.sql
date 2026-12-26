@@ -1,7 +1,7 @@
 -- Light use of https://us.trip.com/travel-guide/destination/ashanti-1699095/ (user posts, many errors; UNVERIFIED).
 -- Used only for: the Centre for National Culture description, three missing Kumasi attractions as drafts, and a food note.
 -- Deliberately NOT imported: hotels and restaurants (promotional posts, contradictory details, no owner consent),
--- the Lake Bosomtwi figures and "volcanic" origin (wrong), the distance claims (wrong), and non-Ashanti sights.
+-- the Lake Bosomtwe figures and "volcanic" origin (wrong), the distance claims (wrong), and non-Ashanti sights.
 update attractions
 set summary = 'Cultural centre in Kumasi with an open-air theatre and a craft room.',
     description = coalesce(description, 'Visitors can see crafts such as weaving, carving, embroidery and pottery. The Prempeh II Jubilee Museum stands on its grounds. Source: Trip.com travel posts, unverified.'),
