@@ -54,6 +54,11 @@ export const mainNav: NavItem[] = [
   { label: "Jobs", href: "/jobs" },
   { label: "About", children: [{ label: "About Us", href: "/about" }, { label: "Contact", href: "/contact" }] },
 ];
+/**
+ * Show "Log in" and "Register" in the header for signed-out visitors. Off while the site is mainly for browsing: the pages still work
+ * (staff sign in at /login, and job, planner and event pages link to sign-in where an account is needed). Signed-in people always see their menu.
+ */
+export const showPublicSignIn = false;
 export const planVisit = { href: "/travel-planner", label: "Plan Your Visit" };
 
 export type ListingType =

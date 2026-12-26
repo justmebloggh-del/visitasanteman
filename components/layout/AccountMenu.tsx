@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { buttonClasses } from "@/components/ui";
+import { showPublicSignIn } from "@/config/site";
 import { supabaseConfigured } from "@/lib/env";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { cn } from "@/lib/utils";
@@ -36,12 +37,13 @@ export function AccountMenu({ stacked, onDark }: { stacked?: boolean; /** Sits o
     // pathname: signing in or out happens on the server, so the menu checks again whenever the page changes.
   }, [pathname]);
 
-  if (state.loading) return <div className="h-10 w-28" aria-hidden />;
+  if (state.loading) return showPublicSignIn ? <div className="h-10 w-28" aria-hidden /> : null;
 
   const ghost = onDark ? "text-white hover:bg-white/10" : undefined;
   const wrap = cn("flex items-center gap-2 whitespace-nowrap", stacked && "flex-col items-stretch");
 
   if (!state.signedIn) {
+    if (!showPublicSignIn) return null;
     return (
       <div className={wrap}>
         <Link href="/login" className={buttonClasses("ghost", "sm", stacked ? "border border-line" : ghost)}>Log in</Link>
