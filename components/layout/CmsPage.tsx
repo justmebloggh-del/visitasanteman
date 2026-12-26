@@ -8,7 +8,7 @@ import { buildMetadata } from "@/components/layout/seo";
 import { Container } from "@/components/ui";
 import { images, pageImages } from "@/config/images";
 import { getPage } from "@/lib/content/public";
-import { formatDate, safeUrl } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 
 export async function cmsMetadata(slug: string, fallbackTitle: string, path = `/${slug}`): Promise<Metadata> {
   const p = await getPage(slug);
@@ -37,10 +37,9 @@ export async function CmsPage({ slug, fallbackTitle, crumbs, children, banner, f
           </figure>
         )}
         <div className="order-2 min-w-0 lg:order-1">
-          {page?.body && (page.last_verified_at || page.source_label || page.source_url) && (
+          {page?.body && page.last_verified_at && (
             <p className="mb-6 rounded-xl bg-mist p-4 text-sm text-muted">
               {page.last_verified_at && <><strong className="text-ink">Last verified:</strong> {formatDate(page.last_verified_at)}. </>}
-              {(page.source_label || page.source_url) && <><strong className="text-ink">Source:</strong> {page.source_label ?? "official source"}{page.source_url && safeUrl(page.source_url) && <> (<a href={safeUrl(page.source_url)!} className="underline" rel="noopener noreferrer" target="_blank">link</a>)</>}.</>}
             </p>
           )}
           {page?.body ? <Markdown>{page.body}</Markdown> : emptyFallback ?? (

@@ -24,15 +24,7 @@ export function AccessNotice({ status, notes, managedBy }: { status: string; not
   );
 }
 
-export function SourceNote({ organisation, url, publishedAt, checkedAt }: { organisation?: string | null; url?: string | null; publishedAt?: string | null; checkedAt?: string | null }) {
-  if (!organisation && !url) return null;
-  const safe = url && /^https?:\/\//.test(url) ? url : null;
-  return (
-    <p className="rounded-xl bg-mist p-4 text-xs text-muted">
-      <strong className="text-ink">Source:</strong> {organisation ?? "See link"}
-      {safe && <> (<a href={safe} className="underline" rel="noopener noreferrer" target="_blank">link</a>)</>}
-      {publishedAt && <>. Published {publishedAt}</>}
-      {checkedAt && <>. Last checked {checkedAt}</>}.
-    </p>
-  );
+/** Sources are checked by staff and are not shown to visitors. */
+export function SourceNote(_props: { organisation?: string | null; url?: string | null; publishedAt?: string | null; checkedAt?: string | null }) {
+  return null;
 }

@@ -77,9 +77,7 @@ export function AsanteRise() {
     <article aria-labelledby="rise-title" className="mt-14 border-t border-line pt-10">
       <h2 id="rise-title" className="font-serif text-3xl font-semibold text-forest">The rise of the Asante Empire, 1680 to 1750</h2>
       <p className="mt-3 max-w-3xl rounded-xl bg-mist p-4 text-sm text-muted">
-        <strong className="text-ink">Source:</strong> written in our own words from Nick Richwagen, “The Rise of the Asante Empire (1680-1750)”, Seventh Coalition, 10 September 2017
-        {" "}(<a href="https://seventhcoalition.org/2017/09/10/the-rise-of-the-asante-empire-1680-1750/" className="underline" rel="noopener noreferrer" target="_blank">link</a>).
-        This is a secondary source and has not yet been reviewed by the custodians of Asante history. Other sources on this site give different dates in places: the Ghana Tourism Authority, for example, describes Kumasi as founded in 1695 by Osei Tutu. Dates here are the article&rsquo;s.
+        Other sources give different dates in places: the Ghana Tourism Authority, for example, describes Kumasi as founded in 1695 by Osei Tutu. Dates here follow a single published account.
       </p>
       <nav aria-label="In this history" className="mt-6">
         <ul className="flex flex-wrap gap-2 text-sm">

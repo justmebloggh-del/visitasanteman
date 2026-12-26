@@ -27,7 +27,7 @@ export function AkwasidaeCalendar({ heading = "Akwasidae dates in 2027" }: { hea
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-sm text-muted">Source: the “Akwasidae Dates 2027” calendar by Adinkra Alphabet. Traditional dates are announced by Manhyia Palace, so confirm with them before you travel. Parts of the ceremony may not be open to visitors.</p>
+      <p className="mt-4 text-sm text-muted">Traditional dates are announced by Manhyia Palace, so confirm with them before you travel. Parts of the ceremony may not be open to visitors.</p>
     </section>
   );
 }
