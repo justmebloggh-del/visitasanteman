@@ -32,6 +32,8 @@ export default async function EditResource({ params, searchParams }: { params: P
   ]);
 
   const here = `/admin/${def.key}/${rowId}`;
+  // Internal notes are kept apart from the public row; show them in the same form.
+  const { data: notes } = def.slugField ? { data: null } : await supabase.from("internal_notes").select("research_notes,verification_notes").eq("entity_table", def.table).eq("entity_id", rowId).maybeSingle();
   const rooms = def.children === "rooms" ? (await supabase.from("room_types").select("*").eq("listing_id", rowId).order("sort_order")).data ?? [] : [];
   const menu = def.children === "menu" ? (await supabase.from("menu_items").select("*").eq("listing_id", rowId).order("section").order("sort_order")).data ?? [] : [];
   const publicHref = def.publicPath && row.status === "published" ? def.publicPath(row) : null;
@@ -45,7 +47,7 @@ export default async function EditResource({ params, searchParams }: { params: P
         <div className="mb-4"><Notice tone="info">This page needs review by someone qualified in data protection and consumer law (in Ghana, the Data Protection Act, 2012 (Act 843)) before it is published. List the cookie categories shown in the site&apos;s cookie settings; do not publish wording nobody has checked.</Notice></div>
       )}
       {row.deleted_at && <div className="mb-4"><Notice tone="error">This item has been deleted (archived). Saving will not restore it.</Notice></div>}
-      <ResourceForm def={toClientDef(def)} id={rowId} initial={row} relations={relations} isAdmin={isAdmin(user.role)} canApprove={canApprove(user.role)} cover={media.cover} gallery={media.gallery} videos={media.videos} themes={themes} />
+      <ResourceForm def={toClientDef(def)} id={rowId} initial={{ ...row, ...notes }} relations={relations} isAdmin={isAdmin(user.role)} canApprove={canApprove(user.role)} cover={media.cover} gallery={media.gallery} videos={media.videos} themes={themes} />
 
       {def.children === "rooms" && (
         <section className="mt-10 rounded-2xl border border-line bg-white p-5 sm:p-6">

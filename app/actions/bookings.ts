@@ -53,7 +53,7 @@ export async function createBookingRequest(_prev: BookingFormState, fd: FormData
 
   // Best-effort emails. The saved request is the source of truth.
   await sendEmail({ to: d.email, subject: `Booking request ${reference}`,
-    text: `Hello ${d.name},\n\nWe received your booking request ${reference}. This is a request, not a confirmed booking. The provider will confirm availability and price by email.\n\nCheck its status any time: ${SITE_URL}/booking` });
+    text: `Hello,\n\nWe received your booking request ${reference}. This is a request, not a confirmed booking. The provider will confirm availability and price by email.\n\nCheck its status any time: ${SITE_URL}/booking` });
   const pub = createPublicClient();
   const { data: provider } = d.kind === "experience"
     ? await pub.from("experiences").select("provider:listings!provider_listing_id(email)").eq("id", d.experience_id!).maybeSingle()

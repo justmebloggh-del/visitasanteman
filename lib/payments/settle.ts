@@ -1,4 +1,5 @@
 import "server-only";
+import { sendEmail } from "@/lib/notifications/email";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { toMinor, verifyTransaction } from "@/lib/payments/paystack";
 
@@ -33,6 +34,11 @@ export async function settlePayment(reference: string): Promise<SettleResult> {
       || Number(booking.total_amount) !== Number(payment.amount) || booking.status !== "awaiting_payment") {
     console.error("[payments] mismatch", { reference, got: tx.amount, expected, currency: tx.currency });
     await db.from("booking_payments").update({ status: "failed", provider_response: { ...tx, note: "mismatch" } }).eq("id", payment.id).neq("status", "paid");
+    // The gateway took money we cannot apply (paid twice, cancelled, or price changed): a person must check for a refund. Once only.
+    const notify = process.env.ENQUIRY_NOTIFY_EMAIL;
+    if (notify && payment.status !== "failed") {
+      await sendEmail({ to: notify, subject: `Payment needs a refund check: ${reference}`, text: `Paystack reports a successful payment (${reference}) that does not match an open booking. Check it in Paystack and refund if needed.` });
+    }
     return "mismatch";
   }
 

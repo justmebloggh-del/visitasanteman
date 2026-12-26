@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   if (!auth.user) return NextResponse.redirect(new URL(`/login?next=${encodeURIComponent(`/api/cv?application=${id}`)}`, req.url));
   const { data: app } = await supabase.from("job_applications").select("cv_path").eq("id", id).maybeSingle();
   if (!app?.cv_path) return new NextResponse("Not found", { status: 404 });
-  const { data, error } = await supabase.storage.from("cvs").createSignedUrl(app.cv_path, 60);
+  const { data, error } = await supabase.storage.from("cvs").createSignedUrl(app.cv_path, 60, { download: true });   // never open an uploaded file in the browser
   if (error || !data) return new NextResponse("Not found", { status: 404 });
   const res = NextResponse.redirect(data.signedUrl);
   res.headers.set("Cache-Control", "private, no-store");

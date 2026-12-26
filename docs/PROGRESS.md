@@ -93,3 +93,9 @@ Part B only on confirmation; otherwise deployment preparation once accounts exis
 ## Travel tips, common questions, heritage enquiry
 - `/travel-tips` and `/faq` are built from `config/travel-help.ts`; practical statements repeat the site's travel pages. Add new facts only with a source.
 - The two homecoming pages (`/international/come-home-to-ashanti`, `/international/heritage-travel`) have an enquiry form with "What do you need?". Messages arrive in Admin, Enquiries (kind "experience"), headed with the interest, guests and dates. No database change.
+
+## Security hardening (migration `20261122000032`, run BEFORE deploying this code)
+- Users can edit only their own name and phone; approved job adverts cannot be rewritten or extended; renaming a verified employer removes the badge; account-deletion requests cannot name someone else.
+- `research_notes` and `verification_notes` moved to the staff-only `internal_notes` table (the old columns stay empty; anything written to them is moved by trigger).
+- Database limits on enquiries, newsletter, nominations and event registrations: 5 per address per hour, 100 in total per 10 minutes.
+- Partner photo changes on a live listing send it back for review. CV and partner upload extensions restricted; CVs download rather than open.

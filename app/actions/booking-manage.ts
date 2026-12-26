@@ -20,6 +20,7 @@ export async function manageBooking(bookingId: string, status: string, back: str
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect("/login");
 
+  const to = safeBack(back);
   const amountRaw = String(fd.get("amount") ?? "").trim();
   const { error } = await supabase.rpc("set_booking_status", {
     p_booking: bookingId, p_status: status,
@@ -28,7 +29,7 @@ export async function manageBooking(bookingId: string, status: string, back: str
   });
   if (error) {
     if (!isUserFacing(error)) console.error("[manage booking]", error.message);
-    redirect(`${back}?error=${encodeURIComponent(isUserFacing(error) ? error.message : "Could not update the booking")}`);
+    redirect(`${to}?error=${encodeURIComponent(isUserFacing(error) ? error.message : "Could not update the booking")}`);
   }
 
   const { data: b } = await supabase.from("bookings").select("reference,customer_email,customer_name,total_amount,currency,payment_status").eq("id", bookingId).maybeSingle();
@@ -37,8 +38,8 @@ export async function manageBooking(bookingId: string, status: string, back: str
     await sendEmail({ to: b.customer_email, subject: `Booking ${b.reference}: ${statusLabels[status] ?? status}`,
       text: `Hello ${b.customer_name},\n\nYour booking ${b.reference} is now: ${statusLabels[status] ?? status}.${price}\n\nView it any time: ${SITE_URL}/booking` });
   }
-  revalidatePath(back);
-  redirect(`${back}?saved=1`);
+  revalidatePath(to);
+  redirect(`${to}?saved=1`);
 }
 
 export async function moderateReview(id: string, status: "published" | "rejected", back: string) {

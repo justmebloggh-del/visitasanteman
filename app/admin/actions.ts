@@ -10,6 +10,8 @@ import { createClient } from "@/lib/supabase/server";
 import { safeUrl } from "@/lib/utils";
 import type { FormState } from "@/lib/validations/forms";
 
+const NOTE_FIELDS = ["research_notes", "verification_notes"] as const;
+
 // Every action re-checks the caller's role on the server. The UI hiding a button is never the control.
 const flush = () => revalidatePath("/", "layout");
 const GENERIC: FormState = { ok: false, message: "Could not save. Please try again." };
@@ -36,6 +38,10 @@ export async function saveResource(resourceKey: string, id: string | null, _prev
   // Record who verified a researched record.
   if ((def.key === "attractions" || def.key === "ceremonies" || def.verifiable) && (values.verification_status === "verified_secondary" || values.verification_status === "officially_confirmed")) values.reviewed_by = user.id;
 
+  // Internal notes live in a staff-only table (published rows are readable by everyone). Only the fields this form sent are changed.
+  const notes: Record<string, unknown> = {};
+  for (const k of NOTE_FIELDS) if (k in values) { notes[k] = values[k]; delete values[k]; }
+
   const supabase = await createClient();
   const pk = def.slugField ?? "id";
   let savedId = id;
@@ -51,6 +57,11 @@ export async function saveResource(resourceKey: string, id: string | null, _prev
     const { data, error } = await supabase.from(def.table).insert(def.noCreatedBy ? values : { ...values, created_by: user.id }).select("id").single();
     if (error) return friendly(error);
     savedId = data.id;
+  }
+
+  if (Object.keys(notes).length && savedId && !def.slugField) {
+    const { error } = await supabase.from("internal_notes").upsert({ entity_table: def.table, entity_id: savedId, ...notes, updated_at: new Date().toISOString() }, { onConflict: "entity_table,entity_id" });
+    if (error) return friendly(error);
   }
 
   if (def.galleryEntity && savedId) {
