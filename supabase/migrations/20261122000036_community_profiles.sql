@@ -1,0 +1,75 @@
+-- Community profiles for every district capital of Asanteman (43) plus five craft towns.
+-- Text is written in our own words from the Wikipedia article for each town; coordinates are OpenStreetMap
+-- place nodes (the town centre). New entries are DRAFTS: nothing here is published except by an editor.
+-- Existing entries (the ten main towns and Obuasi) keep their status; only their summary, pin and source are updated.
+-- Manso Adubia: OpenStreetMap places the town in Amansie West; the Wikipedia template makes it the capital of Amansie South.
+-- Not covered: the thousands of smaller villages. They can be added one by one in Admin, Communities.
+
+insert into communities (slug, name, summary, administrative_area_id, latitude, longitude, sources, content_verified, status, alt_names)
+select v.slug, v.name, v.summary, (select id from administrative_areas where slug = v.area), v.lat, v.lng, v.sources, false, 'draft', v.alts
+from (values
+ ('kumasi-city','Kumasi','Kumasi is the capital of the Ashanti Region. It is the seat of the Asantehene and the second largest city in Ghana, with 443,981 people at the 2021 census. The city lies in a rain forest zone near Lake Bosomtwe, about 200 km from Accra.','kumasi',6.6985605,-1.6233086,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('tepa-town','Tepa','Tepa is the capital of the ' || (select name from administrative_areas where slug = 'ahafo-ano-north') || '. The old part of the town is called Kelebim and the newer part is known as Restco. Farming and trading are the main occupations.','ahafo-ano-north',7.0048059,-2.163816,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('konongo-town','Konongo','Konongo is the capital of the ' || (select name from administrative_areas where slug = 'asante-akim-central') || '.','asante-akim-central',6.6231481,-1.2148111,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('juaso-town','Juaso','Juaso is the capital of the ' || (select name from administrative_areas where slug = 'asante-akim-south') || '.','asante-akim-south',6.583384,-1.119395,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('asokore-mampong-town','Asokore Mampong','Asokore Mampong is the capital of the ' || (select name from administrative_areas where slug = 'asokore-mampong') || '. It is known for Kumasi Academy and the SSNIT affordable housing project.','asokore-mampong',6.7077852,-1.5665013,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('asokwa-town','Asokwa','Asokwa is the capital of the ' || (select name from administrative_areas where slug = 'asokwa') || '. The town is part of Kumasi and is home to the Asokwa Municipal Assembly.','asokwa',6.6739843,-1.6026178,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('nkawie-town','Nkawie','Nkawie is the capital of the ' || (select name from administrative_areas where slug = 'atwima-nwabiagya') || '. It is a large service and administrative town on the western stretch of the Kumasi to Bibiani road, with a government hospital, a fire station and a secondary technical school.','atwima-nwabiagya',6.667897,-1.809725,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('bekwai-town','Bekwai','Bekwai is the capital of the ' || (select name from administrative_areas where slug = 'bekwai') || '. It lies south of Kumasi and north of Obuasi. The 2013 census counted 7,267 people.','bekwai',6.456707,-1.5837496,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('ejisu-town','Ejisu','Ejisu is the capital of the ' || (select name from administrative_areas where slug = 'ejisu') || '. It lies on the Kumasi to Accra highway, about 20 km from Kumasi.','ejisu',6.7139918,-1.4665782,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('ejura-town','Ejura','Ejura is the capital of the ' || (select name from administrative_areas where slug = 'ejura-sekyedumase') || '. Ejura is in the far north of the region, near the Afram River, and is joined by road to Mampong, Yeji and Techiman. The district is the largest maize producer in Ashanti, and the 2021 census counted more than 130,000 people in the settlement.','ejura-sekyedumase',7.3846802,-1.355945,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('juaben-town','Juaben','Juaben is the capital of the ' || (select name from administrative_areas where slug = 'juaben') || '. It is a traditional town.','juaben',6.8156479,-1.4215086,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('mamponteng-town','Mamponteng','Mamponteng is the capital of the ' || (select name from administrative_areas where slug = 'kwabre-east') || '.','kwabre-east',6.7864529,-1.5663592,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('kwadaso-town','Kwadaso','Kwadaso is the capital of the ' || (select name from administrative_areas where slug = 'kwadaso') || '. The town is part of Kumasi.','kwadaso',6.6947396,-1.6545478,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('mampong-town','Mampong','Mampong is the capital of the ' || (select name from administrative_areas where slug = 'mampong') || '.','mampong',7.056139,-1.40425,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('obuasi-town','Obuasi','Obuasi is the capital of the ' || (select name from administrative_areas where slug = 'obuasi') || '. Obuasi is a gold mining town about 63 km from Kumasi. The 2012 census counted 175,043 people.','obuasi',6.211542,-1.6894045,'Wikipedia; OpenStreetMap (location).',array['Obuase']),
+ ('offinso-town','Offinso','Offinso is the capital of the ' || (select name from administrative_areas where slug = 'offinso') || '. It is about fifteen minutes by road from Kumasi.','offinso',6.9313793,-1.6671002,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('oforikrom-town','Oforikrom','Oforikrom is the capital of the ' || (select name from administrative_areas where slug = 'oforikrom') || '. It was a sub-metropolitan council of Kumasi until 15 March 2018, when it became a municipal district.','oforikrom',6.6885038,-1.5925804,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('tafo-town','Tafo','Tafo is the capital of the ' || (select name from administrative_areas where slug = 'old-tafo') || '.','old-tafo',6.7340553,-1.6089927,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('suame-town','Suame','Suame is the capital of the ' || (select name from administrative_areas where slug = 'suame') || '.','suame',6.7163628,-1.6369204,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('adansi-asokwa-town','Adansi Asokwa','Adansi Asokwa is the capital of the ' || (select name from administrative_areas where slug = 'adansi-asokwa') || '. It stands on the N8 highway between Kumasi and Yamoransa, near Cape Coast. The district was created from Adansi North in 2018.','adansi-asokwa',6.2467263,-1.50841,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('fomena-town','Fomena','Fomena is the capital of the ' || (select name from administrative_areas where slug = 'adansi-north') || '.','adansi-north',6.281043,-1.512453,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('new-edubiase-town','New Edubiase','New Edubiase is the capital of the ' || (select name from administrative_areas where slug = 'adansi-south') || '. The district was formerly called Adansi East.','adansi-south',6.06106,-1.391838,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('boamang-town','Boamang','Boamang is the capital of the ' || (select name from administrative_areas where slug = 'afigya-kwabre-north') || '.','afigya-kwabre-north',6.9419641,-1.6178261,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('kodie-town','Kodie','Kodie is the capital of the ' || (select name from administrative_areas where slug = 'afigya-kwabre-south') || '.','afigya-kwabre-south',6.8255096,-1.6473015,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('adugyama-town','Adugyama','Adugyama is the capital of the ' || (select name from administrative_areas where slug = 'ahafo-ano-south-east') || '. It is about 42 km north-west of Kumasi.','ahafo-ano-south-east',6.8826061,-1.8730086,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('mankranso-town','Mankranso','Mankranso is the capital of the ' || (select name from administrative_areas where slug = 'ahafo-ano-south-west') || '.','ahafo-ano-south-west',6.8183588,-1.8626362,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('akrofuom-town','Akrofuom','Akrofuom is the capital of the ' || (select name from administrative_areas where slug = 'akrofuom') || '. The town lies on the Gyimi River and is known for Akrofuom Senior High Technical School.','akrofuom',6.1190957,-1.65317,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('jacobu-town','Jacobu','Jacobu is the capital of the ' || (select name from administrative_areas where slug = 'amansie-central') || '. It is near Bekwai, and Jacobu and its neighbouring towns form the Odotobri paramountcy.','amansie-central',6.3454587,-1.6716452,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('manso-adubia-town','Manso Adubia','Manso Adubia is the capital of the ' || (select name from administrative_areas where slug = 'amansie-south') || '. It is known for Manso Adubia Senior High School.','amansie-south',6.40174,-1.934653,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('manso-nkwanta-town','Manso Nkwanta','Manso Nkwanta is the capital of the ' || (select name from administrative_areas where slug = 'amansie-west') || '.','amansie-west',6.4689829,-1.8860312,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('agogo-town','Agogo','Agogo is the capital of the ' || (select name from administrative_areas where slug = 'asante-akim-north') || '.','asante-akim-north',6.8008746,-1.0847298,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('twedie-town','Twedie','Twedie is the capital of the ' || (select name from administrative_areas where slug = 'atwima-kwanwoma') || '.','atwima-kwanwoma',6.6596976,-1.7235285,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('nyinahin-town','Nyinahin','Nyinahin is the capital of the ' || (select name from administrative_areas where slug = 'atwima-mponua') || '.','atwima-mponua',6.5992265,-2.116786,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('barekese-town','Barekese','Barekese is the capital of the ' || (select name from administrative_areas where slug = 'atwima-nwabiagya-north') || '. It is home to the Barekese Dam.','atwima-nwabiagya-north',6.8502679,-1.7341743,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('asiwa-town','Asiwa','Asiwa is the capital of the ' || (select name from administrative_areas where slug = 'bosome-freho') || '.','bosome-freho',6.426758,-1.331435,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('kuntanase-town','Kuntanase','Kuntanase is the capital of the ' || (select name from administrative_areas where slug = 'bosomtwe') || '.','bosomtwe',6.5408465,-1.4768101,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('tutuka-town','Tutuka','Tutuka is the capital of the ' || (select name from administrative_areas where slug = 'obuasi-east') || '.','obuasi-east',6.198719,-1.6487923,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('akumadan-town','Akumadan','Akumadan is the capital of the ' || (select name from administrative_areas where slug = 'offinso-north') || '. It is best known for farming, and most of its farmers grow tomatoes, with a dam used for irrigation.','offinso-north',7.397196,-1.954381,'Wikipedia; OpenStreetMap (location).',array['Akomadan']),
+ ('nsuta-town','Nsuta','Nsuta is the capital of the ' || (select name from administrative_areas where slug = 'sekyere-central') || '.','sekyere-central',7.0110844,-1.3829727,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('effiduase-town','Effiduase','Effiduase is the capital of the ' || (select name from administrative_areas where slug = 'sekyere-east') || '. It is known for its senior high schools.','sekyere-east',6.8506256,-1.3953841,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('kumawu-town','Kumawu','Kumawu is the capital of the ' || (select name from administrative_areas where slug = 'sekyere-kumawu') || '. It is known for Tweneboa Kodua Senior High School.','sekyere-kumawu',6.910457,-1.277911,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('agona-town','Agona','Agona is the capital of the ' || (select name from administrative_areas where slug = 'sekyere-south') || '.','sekyere-south',6.9327369,-1.4900327,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('drobonso-town','Drobonso','Drobonso is the capital of the ' || (select name from administrative_areas where slug = 'sekyere-afram-plains') || '.','sekyere-afram-plains',7.0641667,-1.1243691,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('bonwire-town','Bonwire','Bonwire is a town in Asanteman. According to Akan oral tradition, kente cloth began here. The town is about 18 km from Kumasi on the Kumasi to Mampong road.','juaben',6.7933367,-1.4732326,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('ntonso-town','Ntonso','Ntonso is a town in Asanteman. The town is noted for Adinkra cloth and is about 15 km north of Kumasi.','kwabre-east',6.8297063,-1.5199804,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('ahwiaa-town','Ahwiaa','Ahwiaa is a town in Asanteman. The town is noted for wood carving, arts and crafts.','kwabre-east',6.7599112,-1.5958768,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('adanwomase-town','Adanwomase','Adanwomase is a town in Asanteman. The town is about 27 km north-east of Kumasi and is noted for kente weaving, with a small kente weaving museum. Bonwire is about 2 km away.','kwabre-east',6.8125318,-1.4756719,'Wikipedia; OpenStreetMap (location).',array[]::text[]),
+ ('asonomaso-town','Asonomaso','Asonomaso is a town in Asanteman. The town is about 27 km north-east of Kumasi.','kwabre-east',6.8281866,-1.4962873,'Wikipedia; OpenStreetMap (location).',array[]::text[])
+) as v(slug, name, summary, area, lat, lng, sources, alts)
+on conflict (slug) do update set
+  summary = excluded.summary,
+  latitude = coalesce(communities.latitude, excluded.latitude),
+  longitude = coalesce(communities.longitude, excluded.longitude),
+  administrative_area_id = coalesce(communities.administrative_area_id, excluded.administrative_area_id),
+  sources = excluded.sources;
+
+-- Link attractions to their community where none is set
+update attractions a set community_id = c.id
+from (values
+ ('bonwire-kente-weaving-village','bonwire-town'),('ntonso-adinkra-village','ntonso-town'),('ahwiaa-craft-village','ahwiaa-town'),
+ ('adanwomase-kente-weaving','adanwomase-town'),('asonomaso-craft-traditions','asonomaso-town'),
+ ('barekese-dam','barekese-town'),('treaty-of-fomena-fomena','fomena-town')
+) as m(attraction, community)
+join communities c on c.slug = m.community
+where a.slug = m.attraction and a.community_id is null;

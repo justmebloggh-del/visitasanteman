@@ -48,7 +48,6 @@ export default async function CommunityPage({ params }: { params: Promise<{ slug
           <TextBlock title="Traditional leadership" text={c.traditional_leadership} />
           <TextBlock title="Festivals" text={c.festivals} />
           <TextBlock title="Traditional food" text={c.traditional_food} />
-          {c.sources && <p className="rounded-xl bg-mist p-4 text-xs text-muted"><strong className="text-ink">Sources:</strong> {c.sources}</p>}
         </div>
         <Gallery images={gallery} />
         {attractions.items.length > 0 && <Rail title={`Attractions in ${c.name}`}>{attractions.items.map((a) => <ContentCard key={a.id} href={`/attractions/${a.slug}`} title={a.name} summary={a.summary} media={a.cover} />)}</Rail>}
